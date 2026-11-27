@@ -13,6 +13,7 @@ const audioElements = document.querySelectorAll("audio");
 const audio = {
   error: null,
   success: null,
+  win: null,
 };
 const clickSounds = [];
 // Add all the audio elements to the audio object or to clickSounds.
@@ -25,6 +26,8 @@ while (i < audioElements.length) {
     audio.error = audioElement;
   } else if (id === "success") {
     audio.success = audioElement;
+  } else if (id === "win") {
+    audio.win = audioElement;
   } else {
     clickSounds.push(audioElement);
   }
@@ -194,7 +197,12 @@ function goButton() {
       }
       hide(display.try);
       unhide(display.correct);
-      audio.success.play();
+      if (score === TOTAL_QUESTIONS) {
+        unhide(sidebar.win);
+        audio.win.play();
+      } else {
+        audio.success.play();
+      }
 
       disableCalcButtons();
       enableNextButton();
@@ -221,9 +229,6 @@ function goButton() {
       // Swap forms.
       hide(sidebar["next-form"]);
       unhide(sidebar["start-form"]);
-      if (score === TOTAL_QUESTIONS) {
-        unhide(sidebar.win);
-      }
     }
   }
 }
