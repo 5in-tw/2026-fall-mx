@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="./scripts/minesweeper.css" />
+  </head>
+  <body>
+    <!--
+    9  x  9: 10 mines (12%)
+    9  x  9: 12 mines (14.8%)
+    9  x  9: 16 mines (19.75%)
+    12 x 12: 18 mines (12.5%)
+    12 x 12: 22 mines (15.2%)
+    12 x 12: 28 mines (19.4%)
+    16 x 16: 30 mines (11.7%)
+    16 x 16: 40 mines (15.625%)
+    16 x 16: 50 mines (19.5%)
+    30 x 16: 99 mines (20%)
+    -->
+    <div>
+      <div class="banner">
+        <span>
+          Bombs left:
+          <span id="bombs">0</span>
+        </span>
+        <span>
+          Time:
+          <span id="time">0</span>
+        </span>
+      </div>
+
+      <canvas id="game" width="400" height="400"></canvas>
+
+      <details class="options">
+        <img src="/2026-fall-mx/media/mine.webp" />
+        <summary>Options</summary>
+        <form id="snake-config">
+          <label>
+            Speed:
+            <select id="snake-speed">
+              <option value="100">Super fast</option>
+              <option value="150">Fast</option>
+              <option value="200" selected>Standard</option>
+              <option value="300">Slow</option>
+              <option value="400">Slooooow</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Colors</legend>
+            <label><input type="color" id="snake-body" /> Body</label><br />
+            <label><input type="color" id="snake-head" /> Head</label><br />
+            <label><input type="color" id="snake-food" /> Food</label><br />
+            <label><input type="color" id="snake-damage" /> Damage</label><br />
+            <label
+              ><input type="color" id="snake-background" /> Background</label
+            ><br />
+            <label><input type="color" id="snake-border" /> Border</label>
+          </fieldset>
+          <input type="button" id="snake-reset" value="Reset options" />
+        </form>
+
+        <audio src="./chime.mp3" preload id="snake-audio-chime"></audio>
+      </details>
+    </div>
+
+    <script src="./scripts/minesweeper.js"></script>
+  </body>
+</html>

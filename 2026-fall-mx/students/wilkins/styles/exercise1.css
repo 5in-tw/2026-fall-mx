@@ -1,3 +1,50 @@
+button * {
+  pointer-events: none;
+}
+
+.play {
+  --hover: 1px 1px 1px;
+  --bevel:
+    -0.25px -0.25px 1px rgb(0, 0, 0, 0.5),
+    0.25px 0.25px 1px rgb(255, 255, 255, 0.5);
+  box-shadow: var(--hover) rgb(0, 0, 0, 0.5);
+  box-shadow:
+    var(--hover) rgb(0, 0, 0, 0.5),
+    inset var(--bevel);
+  border: none;
+  background-color: light grey;
+  border-radius: 5px;
+  transition: all 0.2s;
+}
+
+.play:active {
+  --hover: 0 0 0;
+  translate: 2px 2px;
+}
+
+.play-circle {
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 20px;
+  background: black;
+}
+.play-triangle {
+  display: block;
+  margin-left: 2px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 0 10px 20px;
+  border-color: transparent transparent transparent white;
+  /* border-top-width: 15px;
+    border-bottom-width: 15px;
+    border-left-width: 30px;
+    border-color: transparent;
+    border-left-color: white; */
+}
+
 @keyframes five-spin {
   0% {
     rotate: 0deg;
@@ -128,9 +175,6 @@ main {
     border-radius: 5px;
   }
 }
-
-
-
 
 /* Changing this "custom property" will change any place where this property is used
    inside a var() function (var is short for variable.) */

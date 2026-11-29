@@ -22,23 +22,59 @@
       </div>
     </header>
 
-
     <main class="center">
       <div class="headings">
         <h1><span>Excercise:</span></h1>
         <h2>CSS Selectors</h2>
       </div>
 
+      <figure>
+        <figcaption>Chime</figcaption>
+        <audio controls src="./media/beep.mp3" id="beep"></audio>
+        <button id="playBeep" class="play">
+          <span class="play-circle">
+            <span class="play-triangle"></span>
+          </span>
+          Play
+        </button>
+      </figure>
+
+      <figure>
+        <figcaption>Clicky sound</figcaption>
+
+        <audio
+          src="/2026-fall-mx/media/keypress-1.mp3"
+          controls
+          id="click1"
+        ></audio>
+        <audio
+          src="/2026-fall-mx/media/keypress-2.mp3"
+          controls
+          id="click2"
+        ></audio>
+        <audio
+          src="/2026-fall-mx/media/keypress-3.mp3"
+          controls
+          id="click3"
+        ></audio>
+
+        <button id="clicky-button">click</button>
+      </figure>
+
       <p>
-        <strong>#1:</strong> <abbr title="Cascasing Style Sheets">CSS</abbr> is fun!
+        <strong>#1:</strong> <abbr title="Cascasing Style Sheets">CSS</abbr> is
+        fun!
       </p>
 
       <p>
-        <strong>#2:</strong> <abbr title="HyperText Markup Language">HTML</abbr> is the structure of our website files.
+        <strong>#2:</strong>
+        <abbr title="HyperText Markup Language">HTML</abbr> is the structure of
+        our website files.
       </p>
 
       <p>
-        <strong>#3:</strong> <abbr title="JavaScript">JS</abbr> is powerful! And kind of hard. But we’ll keep learning!
+        <strong>#3:</strong> <abbr title="JavaScript">JS</abbr> is powerful! And
+        kind of hard. But we’ll keep learning!
       </p>
 
       <form id="snoopy">
@@ -48,28 +84,28 @@
 
           <label>
             <span>First name:</span>
-            <input type="text" name="firstName">
+            <input type="text" name="firstName" />
           </label>
 
           <label>
             <span>Last name:</span>
-            <input type="text" name="lastName">
+            <input type="text" name="lastName" />
           </label>
         </fieldset>
 
         <label>
           <span>Height:</span>
-          <input type="number" name="height"> cm
+          <input type="number" name="height" /> cm
         </label>
 
         <label>
           <span>Birthday:</span>
-          <input type="date" name="birthday">
+          <input type="date" name="birthday" />
         </label>
 
         <div class="form-buttons">
-          <input type="reset" value="Reset">
-          <input type="submit" value="Submit">
+          <input type="reset" value="Reset" />
+          <input type="submit" value="Submit" />
         </div>
       </form>
 
@@ -127,5 +163,7 @@
 
     <script src="./scripts/color-scheme.js" type="module"></script>
     <script src="./scripts/exercise1.js" type="module"></script>
+    <script src="./scripts/audio-test.js" type="module"></script>
+    <script src="./scripts/keypress-buttons.js" type="module"></script>
   </body>
 </html>
