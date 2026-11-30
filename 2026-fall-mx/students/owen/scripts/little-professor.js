@@ -33,8 +33,25 @@ function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
 
+function hide(element) {
+    element.classList.add("hide");
+}
+
+function show(element) {
+    element.classList.remove("hide");
+}
+
 function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
     const item = clickSounds(randomNumber);
     item.play();
+}
+
+function setup() {
+    i = 0;
+    while (i < allButtons.length) {
+        let button = allButtons[i];
+        button.addEventListener("click", playRandomClick);
+        i++;
+    }
 }
