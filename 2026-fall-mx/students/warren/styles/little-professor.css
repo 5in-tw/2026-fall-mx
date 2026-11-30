@@ -70,3 +70,7 @@ button:disabled {
   background-color: oklch(81.798% 0.06976 77.788);
   color: #666666;
 }
+
+.hide {
+   display: none;
+}

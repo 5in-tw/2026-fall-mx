@@ -1,6 +1,5 @@
 let i;
 const audioElements = document.querySelectorAll("audio");
-console.log("audio", audioElements);
 const audio = {
     error: null,
     success: null,
@@ -9,7 +8,7 @@ const audio = {
 const clickSounds = [];
 i = 0;
 while (i < audioElements.length) {
-    console.log(audioElements[i].src);
+
     const audioElement = audioElements[i];
     const id = audioElement.id;
     if (id === "error") {
@@ -19,22 +18,62 @@ while (i < audioElements.length) {
     } else {
         clickSounds.push(audioElement);
     }
-    
+
     i++;
 }
-console.log("audio", audio);
-console.log("clickSounds", clickSounds);
+
 
 const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
+//
+//HYPER FUNCTIONS
+//
+
+
+
+
 function randomInteger(low, high) {
-    return Math.floor(low + Math.random() * (high - low +1));
+    return Math.floor(low + Math.random() * (high - low + 1));
+
+
+}
+function hide(element){
+    element.classList.add("hide");
 }
 
-function playRandomClick() {
+
+   function show(element) {
+    element.classList.remove("hide");
+   } 
+
+   //
+   // EVENT LISTENERS
+   //
+
+
+    function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
     const item = clickSounds[randomNumber];
     item.play();
-} 
+
+}
+
+
+
+
+
+//
+//GAME MECHANICS
+//
+
+function setup() {
+    i = 0;
+    while (i < allButtons.length) {
+        let button = allButtons[i];
+        button.addEventListener("click", playRandomClick);
+        i++;
+    }
+}
+setup();
