@@ -27,12 +27,32 @@ const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
+const displayElement = document.querySelectorAll(".display span");
+const display = {};
+i = 0;
+while (i < displayElement.length) {
+    const item = displayElement[i];
+    display[item.id] = item;
+    
+    i++;
+
+}
+console.log ("display", display);
+
 //
 //HYPER FUNCTIONS
 //
 
+function hideAllDisplayElements(){
+    i = 0;
+    while (i < displayElement.length){
 
-
+        hide(displayElement[i]);
+      
+    
+        i++;
+    }
+}
 
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
@@ -75,5 +95,6 @@ function setup() {
         button.addEventListener("click", playRandomClick);
         i++;
     }
+hideAllDisplayElements();
 }
 setup();
