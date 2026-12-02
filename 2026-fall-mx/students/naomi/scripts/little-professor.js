@@ -44,13 +44,22 @@ console.log("display", display);
 // HELPER FUNCTIONS
 //
 
-function hideAllDisplayElements(){
-   i = 0;
-   while (i < displayElements.length){
-    hide(displayElements[i]);
+function hideAllDisplayElements() {
+    i = 0;
+    while (i < displayElements.length) {
+        hide(displayElements[i]);
 
-    i++
-   }
+        i++;
+    }
+}
+
+function disableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = true;
+
+        i++;
+    }
 }
 
 function randomInteger(low, high) {
@@ -89,5 +98,6 @@ function setup() {
         i++;
     }
     hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup();
