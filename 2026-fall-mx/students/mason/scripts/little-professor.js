@@ -27,9 +27,28 @@ const allButtons  = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".button button");
 
+const displayElements = document.querySelectorAll(".display span");
+const display = {};
+i = 0;
+while (i < displayElements.length){
+    const item = displayElements[i];
+    display[item.id] = item;
+    i++;
+}
+console.log("display", display);
+
+
 //
 // HELPER FUNCTIONS
 //
+
+function hideAllDisplayElements(){
+    i = 0;
+    while (i < displayElements.length){
+        hide(displayElements[i]);
+        i++;
+    }
+}
 
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
