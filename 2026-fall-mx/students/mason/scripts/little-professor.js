@@ -8,44 +8,50 @@ const audio = {
 const clickySounds = [];
 i = 0;
 while (i < audioElements.length) {
-   console.log(audioElements[i].src); 
-   const audioElement = audioElements[i];
-   const id = audioElement.id;
-   
-   if(id === "error"){
-   audio.error = audioElement;    
-   } else if (id === "success"){
-    audio.success = audioElement;
-   }else{
-    clickySounds.push(audioElement);
-   }
+    const audioElement = audioElements[i];
+    const id = audioElement.id;
+
+    if (id === "error") {
+        audio.error = audioElement;
+    } else if (id === "success") {
+        audio.success = audioElement;
+    } else {
+        clickySounds.push(audioElement);
+    }
     i++;
 }
 
 
-const allButtons  = document.querySelectorAll("button");
+const allButtons = document.querySelectorAll("button");
 
-const calcButtons = document.querySelectorAll(".button button");
+const calcButtons = document.querySelectorAll(".buttons button");
 
 const displayElements = document.querySelectorAll(".display span");
 const display = {};
 i = 0;
-while (i < displayElements.length){
+while (i < displayElements.length) {
     const item = displayElements[i];
     display[item.id] = item;
     i++;
 }
 console.log("display", display);
 
-
 //
 // HELPER FUNCTIONS
 //
 
-function hideAllDisplayElements(){
+function hideAllDisplayElements() {
     i = 0;
-    while (i < displayElements.length){
+    while (i < displayElements.length) {
         hide(displayElements[i]);
+        i++;
+    }
+}
+
+function disableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length); {
+        calcButtons[i].disabled = true;
         i++;
     }
 }
@@ -55,7 +61,7 @@ function randomInteger(low, high) {
 }
 
 
-function hide(element){
+function hide(element) {
     element.classList.add("hide");
 }
 
@@ -79,12 +85,16 @@ function playRandomClick() {
 // GAME MECHANICS 
 //
 
-function setup(){
-  i = 0;
-  while(i < allButtons.length) {
-    let button = allButtons[i];
-    button.addEventListener("click", playRandomClick);
-    i++;
-  }
+function setup() {
+    i = 0;
+    while (i < allButtons.length) {
+        let button = allButtons[i];
+        button.addEventListener("click", playRandomClick);
+        i++;
+    }
+
+    hideAllDisplayElements();
+    disableCalcButtons();
+
 }
 setup();
