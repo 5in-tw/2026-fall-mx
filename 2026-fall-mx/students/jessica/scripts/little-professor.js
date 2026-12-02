@@ -49,6 +49,14 @@ function hideAllDisplayElements() {
      i++;
     }
 }
+
+function disableClacButtons() {
+ i = 0;
+ while (i < calcButtons.length){
+    calcButtons[i].disabled = true;
+    i++;
+ }
+}
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -85,6 +93,7 @@ function setup() {
     }
 
     hideAllDisplayElements();
+    disableClacButtons();
 }
 setup();
 
