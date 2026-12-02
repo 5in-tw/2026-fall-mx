@@ -26,7 +26,7 @@ while (i < audioElements.length) {
 
 const allButtons = document.querySelectorAll("button");
 
-const calcButtons = document.querySelectorAll(".buttonbutton");
+const calcButtons = document.querySelectorAll(".buttons button");
 
 const displayElements = document.querySelectorAll(".display span");
 const display = {};
@@ -48,6 +48,14 @@ hide(displayElements[i]);
   }
 }
 
+function disableCalcButtons( ) {
+    i=0;
+    while (i< calcButtons.length) {
+        calcButtons[i].disabled = true;
+        i++;
+
+    }
+}
 function randomInteger(low, hight) {
     return Math.floor(low + Math.random() * (hight - low + 1));
 }
@@ -80,7 +88,7 @@ function setup() {
     }
 
    hideAllDisplayElements();
-   
+   disableCalcButtons();
 }
 setup();
 
