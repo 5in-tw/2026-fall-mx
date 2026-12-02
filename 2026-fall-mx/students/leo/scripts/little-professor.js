@@ -25,7 +25,7 @@ while (i < audioElements.length) {
 const allButtons = document.querySelectorAll("button");
 
 // find little professor button
-const calcButtons = document.querySelectorAll(".buttons buttons");
+const calcButtons = document.querySelectorAll(".buttons button");
 
 //Find all elements of the display.
 const displayElements = document.querySelectorAll(".display span");
@@ -46,7 +46,13 @@ function hideAllDisplayElements() {
         hide(displayElements[i]);
         i++
     }
-
+}
+function disableCalcButtons() {
+    i = 0;
+    while ( i < calcButtons. length) {
+        calcButtons[i].disabled = true;
+        i++;
+    } 
 }
 function randomInteger(low, high) {
     return Maath.floor(low + Math.random() * (high - low + 1));
@@ -79,6 +85,8 @@ function setup() {
         button.addEventListener("click", playRandomClick);
         i++;
     }
+
     hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup();
