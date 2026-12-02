@@ -48,7 +48,16 @@ function hideAllDisplayElements() {
     i = 0;
     while (i < displayElements.length) {
         hide(displayElements[i]);
-        i++
+        i++;
+    }
+}
+
+function disableCalcButtons() {
+    i = 0;
+    console.log(calcButtons);
+    while(i < calcButtons.length) {
+        calcButtons[i].disabled = true;
+        i++;
     }
 }
 
@@ -87,5 +96,6 @@ function setup() {
         i++
     }
     hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup();
