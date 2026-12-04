@@ -26,42 +26,52 @@ while (i < audioElements.length) {
 const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
-
+//Find all elements of the display
 const displayElement = document.querySelectorAll(".display span");
-const display = {};
-i = 0;
-while (i < displayElement.length) {
-    const item = displayElement[i];
-    display[item.id] = item;
-    
-    i++;
+const display = makeObjectUsingList(displayElement);
 
-}
-console.log ("display", display);
+
+console.log("display", display);
+
+//Find all elements of the sidebar
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+console.log("sidebar", sidebar);
 
 //
-//HYPER FUNCTIONS
+//HELPER FUNCTIONS
 //
-
-function hideAllDisplayElements(){
+function makeObjectUsingList(list) {
+    const container = {};
     i = 0;
-    while (i < displayElement.length){
+    while (i < list.length) {
+        const item = list[i];
+     container[item.id] = item;
+
+        i++;
+
+    }
+    return container;
+}11
+function hideAllDisplayElements() {
+    i = 0;
+    while (i < displayElement.length) {
 
         hide(displayElement[i]);
-      
-    
+
+
         i++;
     }
 }
 
-function disableCalcButtons(){
+function disableCalcButtons() {
     i = 0;
-    while ( i < calcButtons.length){
+    while (i < calcButtons.length) {
         calcButtons[i].disabled = true;
         i++;
 
-    }  
-   
+    }
+
 }
 
 function randomInteger(low, high) {
@@ -69,21 +79,21 @@ function randomInteger(low, high) {
 
 
 }
-function hide(element){
+function hide(element) {
     element.classList.add("hide");
 }
 
 
-   function show(element) {
+function show(element) {
     element.classList.remove("hide");
-   } 
+}
 
-   //
-   // EVENT LISTENERS
-   //
+//
+// EVENT LISTENERS
+//
 
 
-    function playRandomClick() {
+function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
     const item = clickSounds[randomNumber];
     item.play();
@@ -105,7 +115,7 @@ function setup() {
         button.addEventListener("click", playRandomClick);
         i++;
     }
-hideAllDisplayElements();
-disableCalcButtons();
+    hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup();
