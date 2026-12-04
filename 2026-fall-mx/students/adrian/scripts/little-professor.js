@@ -25,25 +25,43 @@ while (i < audioElements.length) {
 
 const allButtons = document.querySelectorAll("button");
 const caucButtons = document.querySelectorAll(".button butoon");
-const displayElements=document.querySelectorAll(".display span");
+const displayElements = document.querySelectorAll(".display span");
 const display = {};
-i=0;
-while (i<displayElements.length){
-    const item=displayElements[i];
-    display[item.id]=item;
-    i++;
-}
-console.log("display")
+
+
+const sidebarElements = document.querySelectorAll(",sidebar-element");
+const sidebar = makeobjectUsingList(sidebarElements);
+console.log("sidebar",sidebar)
 //
 //HELPER FUNCTION
 //
-function hideAllDisplayElements(){
-    i=0
-    while(i<displayElements.length){
+function makeobjectUsingList(list) {
+
+    const container = {};
+    i = 0;
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
+}
+function hideAllDisplayElements() {
+    i = 0
+    while (i < displayElements.length) {
         hide(displayElements[i]);
         i++;
     }
 }
+
+function disableCalcButtons() {
+    i = 0;
+    while (i < displayElements.length) {
+        caucButtons[i].disable = true;
+        i++;
+    }
+}
+
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1))
 
@@ -75,5 +93,6 @@ function setup() {
         i++;
     }
     hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup();
