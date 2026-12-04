@@ -25,6 +25,50 @@ const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
+const displayElements = document.querySelectorAll(".display span");
+const display = makeObjectUsingList(displayElements);
+
+
+console.log("display", display);
+
+// Find all elements of the sidebar.
+const sidebarElemnts = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElemnts);
+
+console.log("sidebar", sidebar);
+
+
+//
+// HELPER FUNCTIONS
+//
+
+function makeObjectUsingList(list) {
+    const container = {};
+    i = 0;
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
+}
+
+function hideAllDisplayElements() {
+    i = 0;
+    while (i < displayElements.length) {
+        hide(displayElements[i]);
+        i++;
+    }
+}
+
+function disableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = true;
+        i++;
+    }
+}
+
 
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1))
@@ -58,5 +102,8 @@ function setup() {
         button.addEventListener("click", playRandomClick);
         i++;
     }
+
+    hideAllDisplayElements();
+    disableCalcButtons();
 }
 setup()
