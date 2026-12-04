@@ -4,7 +4,7 @@ const audioElements = document.querySelectorAll("audio");
 const audio = {
     error: null,
     success: null,
-}; 
+};
 const clickySounds = [];
 i = 0;
 while (i < audioElements.length) {
@@ -23,20 +23,32 @@ while (i < audioElements.length) {
 
 const allButtons = document.querySelectorAll("button");
 
-const calcButtons = document.querySelectorAll(".buttons button");
+const calcButtons = document.querySelectorAll(".buttons buttˊon");
 
 const displayElements = document.querySelectorAll(".display span");
-const display = {};
-i = 0;
-while (i < displayElements.length) {
-    const item = displayElements[i];
-    display[item.id] = item;
-    i++;
-}
+const display = makeObjectUsingList(displayElements);
+
+
+console.log("display", display);
+
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+console.log("sidebar", sidebar);
 
 //
 // HELPER FUNTION
 //
+
+function makeObjectUsingList(list) {
+    const container = {};
+    i = 0;
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
+}
 
 function hideAllDisplayElements() {
     i = 0;
