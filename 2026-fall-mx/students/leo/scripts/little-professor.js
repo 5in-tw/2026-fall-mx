@@ -29,17 +29,28 @@ const calcButtons = document.querySelectorAll(".buttons button");
 
 //Find all elements of the display.
 const displayElements = document.querySelectorAll(".display span");
-const display = {};
-i = 0;
-while (i < displayElements.length) {
-    const item = displayElements[i];
-    display[item.id] = item;
-    i++;
-}
+const display = makeObjectUsingList(displayElements);
+
+
 console.log("display", display);
+
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+console.log("sidebar", sidebar7bgy);
 //
 // helper functions
 //
+
+function makeObjectUsingList(list) {
+    const container = {};
+    i = 0;
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
+}
 function hideAllDisplayElements() {
     i = 0;
     while (i < displayElements.length) {
@@ -49,10 +60,10 @@ function hideAllDisplayElements() {
 }
 function disableCalcButtons() {
     i = 0;
-    while ( i < calcButtons. length) {
+    while (i < calcButtons.length) {
         calcButtons[i].disabled = true;
         i++;
-    } 
+    }
 }
 function randomInteger(low, high) {
     return Maath.floor(low + Math.random() * (high - low + 1));
