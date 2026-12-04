@@ -1,15 +1,15 @@
 let i;
 const audioElements = document.querySelectorAll("audio");
 
-
 const audio = {
     error: null,
     success: null,
 };
+
 const clickSounds = [];
+
 i = 0;
 while (i < audioElements.length) {
-
     const audioElement = audioElements[i];
     const id = audioElement.id;
 
@@ -23,73 +23,101 @@ while (i < audioElements.length) {
     i++;
 }
 
-
 const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
 const displayElements = document.querySelectorAll(".display span");
-const display = {};
-i =0;
-while (i < displayElements.length) {
-    const item = displayElements[i];
-    display[item.id] = item;
-    i++;
-}
+const display = makeObjectUsingList(displayElements);
+
 console.log("display", display);
 
+const sidebarElement = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElement);
 
+console.log("sidebar", sidebar);
 
-function hideAllDisplayElements(){
-i=0;
-while (i <displayElements.length){
-hide(displayElements[i]);
-    i++;
-  }
+//
+// HELPER FUNCTIONS
+//
+
+function makeObjectUsingList(list) {
+    const container = {};
+    let i = 0;
+
+    while (i < list.length) {
+        const item = list[i];
+        container[item.id] = item;
+        i++;
+    }
+    return container;
 }
 
-function disableCalcButtons( ) {
-    i=0;
-    while (i< calcButtons.length) {
-        calcButtons[i].disabled = true;
+function hideAllDisplayElements() {
+    i = 0;
+    while (i < displayElements.length) {
+        hide(displayElements[i]);
         i++;
-
     }
 }
-function randomInteger(low, hight) {
-    return Math.floor(low + Math.random() * (hight - low + 1));
+
+function disableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = true;
+        i++;
+    }
 }
 
-function hide(element){
+// Enable calculator buttons
+function enableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+        i++;
+    }
+}
+
+function randomInteger(low, high) {
+    return Math.floor(low + Math.random() * (high - low + 1));
+}
+
+function hide(element) {
     element.classList.add("hide");
 }
 
 function show(element) {
     element.classList.remove("hide");
 }
+
 //
-//EVENT LISTENERS
+// EVENT LISTENERS
 //
+
 function playRandomClick() {
+    if (clickSounds.length === 0) {
+        return;
+    }
+
     const randomNumber = Math.floor(clickSounds.length * Math.random());
     const item = clickSounds[randomNumber];
     item.play();
 }
 
 //
-//GAME MECHANICS
+// GAME MECHANICS
 //
+
 function setup() {
-    i = 0
+    i = 0;
     while (i < allButtons.length) {
         let button = allButtons[i];
-        button.addEventListener("click" , playRandomClick);
+        button.addEventListener("click", playRandomClick);
         i++;
     }
 
-   hideAllDisplayElements();
-   disableCalcButtons();
+    hideAllDisplayElements();
+    disableCalcButtons();
 }
+
 setup();
-
-
