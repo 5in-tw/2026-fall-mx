@@ -1,6 +1,5 @@
 let i;
 const audioElements = document.querySelectorAll("audio");
-console.log("audio", audioElements);
 
 const audio = {
     error: null,
@@ -9,7 +8,6 @@ const audio = {
 const clickSounds = [];
 i = 0;
 while (i < audioElements.length) {
-    console.log(audioElements[i].src);
     const audioElement = audioElements[i];
     const id = audioElement.id;
     
@@ -22,28 +20,36 @@ while (i < audioElements.length) {
     }
     i++;
 }
-console.log("audio", audio);
-console.log("clickSounds", clickSounds);
 
 const allButtons = document.querySelectorAll("button");
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
 const displayElements = document.querySelectorAll(".display span");
-const display = {};
-i=0;
-while (i < displayElements.length) {
-    const item = displayElements[i];
-    console.log(item.id);
-    display[item.id] = item;
-    i++
-}
+const display = makeObjectUsingList(displayElements);
+
+
 console.log("display", display)
+
+//Find all elements of the sidebar.
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+console.log("sidebar", sidebar)
 //
 //HELPER FUNCTIONS
 //
 
-function hideAllDisplayElements() {
+function makeObjectUsingList(list){
+const container = {};
+i=0;
+while (i < list.length) {
+    const item = list[i];
+    container[item.id] = item;
+    i++
+}
+return container;
+}
+function hideAllDisplayElements(list) {
     i = 0;
     while (i < displayElements.length) {
       hide(displayElements[i]);
