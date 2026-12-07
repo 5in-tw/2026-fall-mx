@@ -3,7 +3,7 @@ let question=1;
 let attempt=1;
 const TOTAL_QUESTIONS=10;
 const TOTAL_ATTEMPTS =3;
-let operator = "add";
+let operator = "math";
 let difficulty = "easy";
 
 let i;
