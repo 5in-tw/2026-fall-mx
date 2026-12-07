@@ -1,3 +1,11 @@
+let number1, number2, answer;
+let question=1;
+let attempt=1;
+const TOTAL_QUESTIONS=10;
+const TOTAL_ATTEMPTS =3;
+let operator = "add";
+let difficulty = "easy";
+
 let i;
 const audioElements = document.querySelectorAll("audio");
 
@@ -24,12 +32,12 @@ while (i < audioElements.length) {
 }
 
 const allButtons = document.querySelectorAll("button");
-const caucButtons = document.querySelectorAll(".button butoon");
+const calcButtons = document.querySelectorAll(".buttons button");
 const displayElements = document.querySelectorAll(".display span");
 const display = {};
 
 
-const sidebarElements = document.querySelectorAll(",sidebar-element");
+const sidebarElements = document.querySelectorAll(".sidebar-element");
 const sidebar = makeobjectUsingList(sidebarElements);
 console.log("sidebar",sidebar)
 //
@@ -56,8 +64,8 @@ function hideAllDisplayElements() {
 
 function disableCalcButtons() {
     i = 0;
-    while (i < displayElements.length) {
-        caucButtons[i].disable = true;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = true;
         i++;
     }
 }
@@ -84,6 +92,11 @@ function playRandomClick() {
 //
 // GAME MECHANICS?
 //
+function startGame(){
+    hide(sidebar.startform);
+;    
+
+}
 
 function setup() {
     i = 0
@@ -91,8 +104,17 @@ function setup() {
         let button = allButtons[i];
         button.addEventListener("click", playRandomClick);
         i++;
+
+        if(button.id==="startButton"){
+            button.addEventListener("click",startGame);
+        }
+        i++
     }
     hideAllDisplayElements();
     disableCalcButtons();
+    hide(sidebar.nextForm);
+    hide(sidebar.win);
 }
+
+
 setup();
