@@ -1,5 +1,5 @@
-let number1, number2, answer;
-let quetion = 1;
+let number1, number2, answer, score;
+let question = 1;
 let attempt = 1;
 const TOTAL_QUETIONS = 10;
 const TOTAL_ATTEMPTS = 3;
@@ -59,7 +59,7 @@ console.log("display", display);
 
 //Find all elements of the sidebar.
 const sidebarElememts = document.querySelectorAll(".sidebar-element");
-const sidebar =  makeObjectUsingList(sidebarElememts);
+const sidebar = makeObjectUsingList(sidebarElememts);
 console.log("sidebar", sidebar);
 
 //
@@ -133,9 +133,52 @@ function playRandomClick() {
 //
 
 function startGame() {
-hide(sidebar.startForm);
-show(sidebar.nextForm);
+    hide(sidebar.startForm);
+    show(sidebar.nextForm);
+
+    score = 0;
+    sidebar.score.textContent = score;
+    question = 1;
+    hide(sidebar.win);
+    
+    nextQuestion();
 }
+
+function nextQuestion() {
+   attempt = 1;
+   sidebar.question.textContent = question;
+   display.guess.textContent = "";
+   hideAllDisplayElements();
+
+}
+
+// Use the difficulty to determine random number ranges.
+let low = 0;
+let high = 10;
+if (difficulty === "medium") {
+    low = 10;
+    high = 50;
+}
+if (difficulty === "hard") {
+    low = 20;
+    high = 100;
+} 
+
+if (math === "add") {
+    number1 = randomInteger(low, high);
+    number2 = randomInteger(low, high);
+    answer = number1 + number2;
+}
+
+ display.number1.textContent = number1;
+ display.number2.textContent = number2;
+ display.answer.textContent = answer;
+
+ show(display.number1);
+ show(display[math]);
+ show(display.number2);
+ show(display.equal);
+ show(display.guess);
 
 
 function setup() {
@@ -145,7 +188,7 @@ function setup() {
         button.addEventListener("click", playRandomClick);
 
         if (button.id === "startButton") {
-           button.addEventListener("click" , startGame) 
+            button.addEventListener("click", startGame)
         }
         i++;
     }
@@ -153,7 +196,7 @@ function setup() {
     disableCalcButtons();
 
     hide(sidebar.win);
-    
+
     hide(sidebar.nextForm);
 }
 setup();
