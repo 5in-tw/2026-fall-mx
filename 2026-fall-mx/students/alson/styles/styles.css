@@ -1,17 +1,24 @@
 body {
-  background-color: light-dark(rgb(255, 182, 193), aqua);
+  background-color: light-dark(rgb(255, 182, 193), black);
   color: light-dark(black, white);
 }
 
 footer {
-  background-color: light-dark(plum, purple);
-  color: light-dark(white, black);
+  background-color: light-dark(plum, white);
+  color: light-dark(black,white);
 }
 
 .center {
   width: 960px;
   margin-left: auto;
   margin-right: auto;
+}
+
+.line{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
 }
 
 #color-chooser {
@@ -21,4 +28,60 @@ footer {
     display: none;
     border: 5px solid red;
   }
+}
+
+[type="text"] {
+  border: 6px double purple;
+}
+
+@keyframes logo-image {
+  0% {
+    rotate: 0turn;
+  }
+  100% {
+    rotate: -1turn;
+  }
+}
+
+@keyframes logo-name {
+  0% {
+    transform: rotate(0turn) translate(70px);
+  }
+  100% {
+    transform: rotate(1turn) translate(70px);
+
+  }
+}
+
+
+.logo {
+  position: relative;
+  
+  img {
+    animation: logo-image 10s linear infinite;
+    scale:0.65 ;
+  }
+
+  b{
+    animation: logo-name 3s linear infinite;
+    position: absolute;
+    top: 31px;
+    left: 27px;
+  }
+}
+
+.circle {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  display: block;
+  border-radius: 40px;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(
+    100deg,
+    rgb(239, 151, 119),
+    rgb(151, 99, 83),
+    rgb(25, 25, 25)
+  );
 }
