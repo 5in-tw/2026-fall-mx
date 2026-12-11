@@ -1,8 +1,123 @@
-body{
-    background-color:light-dark(aqua,navy);
-color:light-dark(rgb(17, 63, 110));
+
+
+
+
+
+body {
+    background-color: light-dark(aqua, navy);
+    color: light-dark(rgb(17, 63, 110));
 }
-footer{
-    background-color:light-dark( black);
-    color:light-dark( white);
+
+footer {
+    background-color: light-dark(black);
+    color: light-dark(white);
 }
+
+.center {
+    width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.line {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#color-chooser {
+    border: 3px solid hwb(245 46% 0%);
+
+    input {
+        display: none;
+        border: 10px solid rgb(129, 118, 255)
+    }
+}
+
+
+.orbitron-uniquifier> {
+    font-family: "Orbitron", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+
+}
+
+label {
+    border: 5px solid hwb(245 46% 0%);
+    ;
+    padding: 5px;
+    border-radius: 100em;
+
+
+}
+
+#color-chooser {
+
+    label:has(input:checked) {
+        background: rgb(217, 213, 255);
+    }
+}
+
+[footer] {
+    border: 6px double rgb(255, 221, 234);
+}
+
+@keyframes logo-image {
+    0% {
+        rotate: 0turn;
+    }
+
+    100% {
+        rotate: -1turn;
+    }
+
+
+}
+
+@keyframes logo-name {
+    0% {
+        rotate: 0turn;
+        transform: rotate(0turn)translate(70px);
+    }
+
+    100% {
+        rotate: 1turn;
+        transform: rotate(0turn)translate(70px);
+    }
+}
+
+.logo {
+    position: relative;
+
+    img {
+        animation: logo-image 10s linear infinite;
+        scale: 0.65;
+    }
+
+
+    b {
+        animation: logo-name 3s linear infinite;
+        position: absolute;
+        top: 31px;
+        left: 27px;
+
+
+    }
+}
+
+.circle {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: block;
+    border-radius: 40px;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(100deg,
+            rgb(162, 159, 255),
+            rgb(147, 114, 255))90%
+}
+
+;
