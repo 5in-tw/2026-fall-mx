@@ -33,7 +33,7 @@ while (i < audioElements.length) {
 
 const allButtons = document.querySelectorAll("button");
 
-// find little professor button
+// Find little professor button
 const calcButtons = document.querySelectorAll(".buttons button");
 
 // Find all elements of the display.
@@ -44,10 +44,11 @@ console.log("display", display);
 
 const sidebarElements = document.querySelectorAll(".sidebar-element");
 const sidebar = makeObjectUsingList(sidebarElements);
+
 console.log("sidebar", sidebar);
 
 //
-// helper functions
+// Helper functions
 //
 
 function makeObjectUsingList(list) {
@@ -77,6 +78,14 @@ function disableCalcButtons() {
     }
 }
 
+function enableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+        i++;
+    }
+}
+
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -93,6 +102,19 @@ function show(element) {
 // Event listeners
 //
 
+function pressButton(event) {
+   let button = event.target;
+   let textContent = button.textContent;
+   
+   if (textContent === "C"){
+    display.guess.textContent = "";
+   } else if (textContent === "GO"){
+    //Check answer
+   }else{
+    display.guess.textContent = display.guess.textContent + textContent ;
+   }
+}
+
 function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
     const item = clickSounds[randomNumber];
@@ -100,7 +122,7 @@ function playRandomClick() {
 }
 
 //
-// game mechanics
+// Game mechanics
 //
 
 function startGame() {
@@ -118,7 +140,9 @@ function nextQuestion() {
     attempt = 1;
     sidebar.question.textContent = question;
     display.guess.textContent = "";
-hideAllDisplayElements();
+
+    hideAllDisplayElements();
+
     // Use the difficulty to determine random number ranges.
     let low = 0;
     let high = 10;
@@ -144,10 +168,12 @@ hideAllDisplayElements();
     display.answer.textContent = answer;
 
     show(display.number1);
-    show(display.[math]);
+    show(display[math]);
     show(display.number2);
     show(display.equal);
     show(display.guess);
+
+    enableCalcButtons();
 }
 
 function setup() {
@@ -162,12 +188,17 @@ function setup() {
         i++;
     }
 
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].addEventListener("click", pressButton);
+        i++;
+    }
+
     hideAllDisplayElements();
     disableCalcButtons();
 
     hide(sidebar.win);
-    // sidebarELEMENTS[1].ClassList.add("hide");
     hide(sidebar["next-form"]);
 }
 
-setup();
+setup()     
