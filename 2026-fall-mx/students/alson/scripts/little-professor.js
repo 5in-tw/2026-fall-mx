@@ -76,6 +76,13 @@ function disableCalcButtons() {
     }
 }
 
+function enableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+        i++;
+    }
+}
 
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1))
@@ -89,8 +96,21 @@ function show(element) {
     element.classList.remove("hide")
 }
 //
-// EVENT LISTENRS
+//  EVENT LISTENRS
 //
+
+function pressButton(event) {
+    let button = event.target;
+    let textContent = button.textContent;
+
+    if (textContent === "C") {
+        display.guess.textContent = "";
+    } else if (textContent === "GO") {
+        // Check answer
+    } else {
+        display.guess.textContent = display.guess.textContent + textContent;
+    }
+}
 
 function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
@@ -103,8 +123,8 @@ function playRandomClick() {
 //
 
 function startGame() {
-    hide(sidebar.startForm );
-    show( sidebar.nextForm);
+    hide(sidebar.startForm);
+    show(sidebar.nextForm);
 
     score = 0;
     sidebar.score.textContent = score;
@@ -122,7 +142,7 @@ function nextQuestion() {
 
     // Use the difficlty to determine random number ranges.
     let low = 0;
-    let high= 10;
+    let high = 10;
     if (difficulty === "medium") {
         low = 10;
         high = 50;
@@ -147,6 +167,7 @@ function nextQuestion() {
     show(display.number2);
     show(display.equal);
     show(display.guess);
+    enableCalcButtons();
 }
 
 function setup() {
@@ -158,6 +179,13 @@ function setup() {
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
         }
+        i++;
+    }
+
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].addEventListener("click", pressButton);
+
         i++;
     }
 
