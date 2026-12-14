@@ -81,6 +81,15 @@ function disableCalcButtons() {
     }
 }
 
+function enableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+
+        i++;
+    }
+}
+
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -95,6 +104,18 @@ function show(element) {
 
 //EVENT LISTEVENRS
 
+function pressButton(event) {
+    let button = event.target;
+    let textContent = button.textContent;
+
+    if (textContent === "C") {
+        display.guess.textContent = "";
+    } else if (textContent === "GO") {
+        //Check answer
+    } else {
+        display.guess.textContent = display.guess.textContent + textContent;
+    }
+}
 
 function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
@@ -131,13 +152,13 @@ function nextQuestion() {
     if (difficulty === "medium") {
         low = 10;
         high = 50;
-    }   
-    if (difficulty === "hard"){
+    }
+    if (difficulty === "hard") {
         low = 20;
         high = 100;
     }
-    
-    if (math === "add"){
+
+    if (math === "add") {
         number1 = randomInteger(low, high);
         number2 = randomInteger(low, high);
         amswer = number1 + number2;
@@ -152,7 +173,8 @@ function nextQuestion() {
     show(display.number2);
     show(display.equal);
     show(display.guess);
-    
+    enableCalcButtons();
+
 }
 
 function setup() {
@@ -164,6 +186,13 @@ function setup() {
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
         }
+        i++;
+    }
+
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].addEventListener("click", pressButton);
+
         i++;
     }
 
