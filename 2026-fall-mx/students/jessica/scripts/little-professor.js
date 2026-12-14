@@ -98,6 +98,13 @@ function disableCalcButtons() {
     }
 }
 
+function enableCalcButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+        i++;
+    }
+}
 
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
@@ -116,7 +123,19 @@ function show(element) {
 
 //EVENT LISTEVENRS
 
+function pressButton(event) {
+    let button = event.target;
+    let textContent = button.textContent;
 
+    if (textContent === "C") {
+        display.guess.textContent = "";
+       // Clear 
+    }else if (textContent === "GO") {
+       // Cheak answer 
+    } else {
+      display.guess.textContent = textContent = display.guess.textContent + textContent; 
+    }
+}
 
 
 function playRandomClick() {
@@ -140,16 +159,44 @@ function startGame() {
     sidebar.score.textContent = score;
     question = 1;
     hide(sidebar.win);
-    
+
     nextQuestion();
 }
 
 function nextQuestion() {
-   attempt = 1;
-   sidebar.question.textContent = question;
-   display.guess.textContent = "";
-   hideAllDisplayElements();
+    attempt = 1;
+    sidebar.question.textContent = question;
+    display.guess.textContent = "";
+    hideAllDisplayElements();
 
+    // Use the difficulty to determine random number ranges.
+    let low = 0;
+    let high = 10;
+    if (difficulty === "medium") {
+        low = 10;
+        high = 50;
+    }
+    if (difficulty === "hard") {
+        low = 20;
+        high = 100;
+    }
+
+    if (math === "add") {
+        number1 = randomInteger(low, high);
+        number2 = randomInteger(low, high);
+        answer = number1 + number2;
+    }
+
+    display.number1.textContent = number1;
+    display.number2.textContent = number2;
+    display.answer.textContent = answer;
+
+    show(display.number1);
+    show(display[math]);
+    show(display.number2);
+    show(display.equal);
+    show(display.guess);
+    enableCalcButtons();
 }
 
 // Use the difficulty to determine random number ranges.
@@ -162,7 +209,7 @@ if (difficulty === "medium") {
 if (difficulty === "hard") {
     low = 20;
     high = 100;
-} 
+}
 
 if (math === "add") {
     number1 = randomInteger(low, high);
@@ -170,15 +217,15 @@ if (math === "add") {
     answer = number1 + number2;
 }
 
- display.number1.textContent = number1;
- display.number2.textContent = number2;
- display.answer.textContent = answer;
+display.number1.textContent = number1;
+display.number2.textContent = number2;
+display.answer.textContent = answer;
 
- show(display.number1);
- show(display[math]);
- show(display.number2);
- show(display.equal);
- show(display.guess);
+show(display.number1);
+show(display[math]);
+show(display.number2);
+show(display.equal);
+show(display.guess);
 
 
 function setup() {
@@ -192,6 +239,13 @@ function setup() {
         }
         i++;
     }
+
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].addEventListener("click", pressButton);
+        i++;
+    }
+
     hideAllDisplayElements();
     disableCalcButtons();
 
