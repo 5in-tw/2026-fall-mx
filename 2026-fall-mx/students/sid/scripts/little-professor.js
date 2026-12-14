@@ -31,7 +31,7 @@ while (i < audioElements.length) {
 
 const allButtons = document.querySelectorAll("button");
 
-const calcButtons = document.querySelectorAll(".buttons buttˊon");
+const calcButtons = document.querySelectorAll(".buttons button");
 
 const displayElements = document.querySelectorAll(".display span");
 const display = makeObjectUsingList(displayElements);
@@ -74,6 +74,13 @@ function disableCalcButtons() {
     }
 }
 
+function enableClacButtons() {
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].disabled = false;
+        i++;
+    }
+}
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -89,6 +96,19 @@ function show(element) {
 //
 // EVENT LISTENERS
 //
+
+function pressButton(event) {
+    let button = event.target;
+    let textContent = button.textContent;
+
+    if (textContent === "C") {
+        display.guess.textContent = "";
+    } else if (textContent === "GO") {
+        // Check anwer
+    } else {
+        display.guess.textContent = display.guess.textContent + textContent;
+    }
+}
 
 function playRandomClick() {
     const randomNumber = Math.floor(clickySounds.length * Math.random());
@@ -146,6 +166,7 @@ function nextQuestion() {
     show(display.number2);
     show(display.equal);
     show(display.guess);
+    enableClacButtons();
 
 }
 
@@ -158,6 +179,13 @@ function setup() {
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
         }
+        i++;
+    }
+
+    i = 0;
+    while (i < calcButtons.length) {
+        calcButtons[i].addEventListener("click", pressButton);
+
         i++;
     }
 
