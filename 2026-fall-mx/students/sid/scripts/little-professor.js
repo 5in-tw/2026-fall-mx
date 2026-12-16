@@ -81,6 +81,7 @@ function enableClacButtons() {
         i++;
     }
 }
+
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -104,7 +105,7 @@ function pressButton(event) {
     if (textContent === "C") {
         display.guess.textContent = "";
     } else if (textContent === "GO") {
-        // Check anwer
+        answerQuestion();
     } else {
         display.guess.textContent = display.guess.textContent + textContent;
     }
@@ -119,6 +120,27 @@ function playRandomClick() {
 //
 // GANE MECHANICS
 //
+
+function answerQuestion() {
+    let guess = Number.parseInt( display.guess.textContent );
+    if (guess === answer) {
+        if (attempt === 1) {
+            score++;
+            sidebar.score.textContent = score;
+        }
+        show(display.correct);
+        disableCalcButtons();
+        sidebar.nextButton.disabled = false;
+        question++;
+        audio.success.play();
+
+    } else {
+        show(display.wrong);
+        show(display.try);
+        audio.error.play();
+    }
+    console.log(guess, answer);
+}
 
 function startGame() {
     hide(sidebar.startForm);
@@ -178,6 +200,9 @@ function setup() {
 
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
+        }
+        if (button.id === "nextButton") {
+            button.addEventListener("click", nextQuestion)
         }
         i++;
     }
