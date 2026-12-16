@@ -120,8 +120,9 @@ function show(element) {
     element.classList.remove("hide");
 }
 
-
+//
 //EVENT LISTEVENRS
+//
 
 function pressButton(event) {
     let button = event.target;
@@ -129,11 +130,11 @@ function pressButton(event) {
 
     if (textContent === "C") {
         display.guess.textContent = "";
-       // Clear 
-    }else if (textContent === "GO") {
-       // Cheak answer 
+        // Clear 
+    } else if (textContent === "GO") {
+        answerQuestion();
     } else {
-      display.guess.textContent = textContent = display.guess.textContent + textContent; 
+        display.guess.textContent = textContent = display.guess.textContent + textContent;
     }
 }
 
@@ -150,6 +151,26 @@ function playRandomClick() {
 //
 //GAME MECHANICS
 //
+
+function answerQuestion() {
+    let guess = Number.parseInt(display.guess.textContent);
+    if (guess === answer) {
+        if (attempt === 1) {
+            score++;
+            sidebar.score.textContent = score;
+        }
+        show(display.correct);
+        disableCalcButtons();
+        sidebar.nextButton.disabled = false;
+        question++;
+        audio.success.play();
+    } else {
+        show(display.wrong);
+        show(display.try);
+        audio.error.play();
+    }
+    console.log(guess, answer)
+}
 
 function startGame() {
     hide(sidebar.startForm);
@@ -235,7 +256,10 @@ function setup() {
         button.addEventListener("click", playRandomClick);
 
         if (button.id === "startButton") {
-            button.addEventListener("click", startGame)
+            button.addEventListener("click", startGame);
+        }
+        if (button.id === "nextButton") {
+            button.addEventListener("click", nextQuestion);
         }
         i++;
     }
