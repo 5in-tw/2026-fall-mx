@@ -119,9 +119,10 @@ function pressButton(event) {
   if (textContent === "C"){
     display.guess.textContent = "";
   } else if (textContent === "GO"){
-    // check answer
+   answerQuestion();
   } else {
-    display.guess.textContent = display.guess.textContent + textContent; 
+    display.guess.textContent = display.guess.textContent + 
+    textContent;
   }
 }
 
@@ -131,6 +132,31 @@ function playRandomClick() {
     item.play();
 } 
 
+//
+// GAME MECHANICS
+//
+
+function answerQuestion(){
+    let guess = Number.parseInt(display.guess.textContent);
+
+    if (guess === answer){
+    if (attempt === 1){
+        score++;
+        sidebar.score.textContent = score
+    }
+       show(display.correct);
+       disableCalCButtons();
+       sidebar.nextbutton.disable = false;
+       quest++;
+       audio.success.play();
+
+    } else {
+      show(display.wrong)
+      show(display.try);
+      audio.error.play();
+    }
+    console.log(guess, answer); 
+}
 
 function startGame() {
     hide(sidebar.startForm);
@@ -172,11 +198,12 @@ function nextQuestion() {
         answer = number1 + number2;
     }
 
-
+if (math === "add"){
     display.number1.textContent = number1;
     display.number2.textContent = number2;
     display.answer.textContent = answer;
-  
+}
+
     show(display.number1);
     show(display[math]);
     show(display.number2);
