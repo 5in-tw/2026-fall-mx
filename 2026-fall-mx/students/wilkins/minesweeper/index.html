@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="./minesweeper.css" />
+  </head>
+
+  <body>
+    <!--
+    9  x  9: 10 mines (12%)
+    9  x  9: 12 mines (14.8%)
+    9  x  9: 16 mines (19.75%)
+    12 x 12: 18 mines (12.5%)
+    12 x 12: 22 mines (15.2%)
+    12 x 12: 28 mines (19.4%)
+    16 x 16: 30 mines (11.7%)
+    16 x 16: 40 mines (15.625%)
+    16 x 16: 50 mines (19.5%)
+    30 x 16: 99 mines (20%)
+    -->
+    <div>
+      <div id="minesweeper-board">
+        <div class="banner">
+          <span>
+            Bombs left:
+            <span id="bombs">0</span>
+          </span>
+          <span>
+            Time:
+            <span id="time">0</span>
+          </span>
+        </div>
+
+        <canvas id="minesweeper-canvas" width="400" height="400"></canvas>
+      </div>
+
+      <form id="minesweeper-start">
+        <h2>Minesweeper</h2>
+        <fieldset>
+          <legend>Ocean size</legend>
+          <label
+            ><input type="radio" name="size" value="9" checked /> 9 × 9</label
+          >
+          <label><input type="radio" name="size" value="12" /> 12 × 12</label>
+          <label><input type="radio" name="size" value="16" /> 16 × 16</label>
+          <label><input type="radio" name="size" value="30" /> 30 × 16</label>
+        </fieldset>
+        <fieldset>
+          <legend>Difficulty</legend>
+          <label
+            ><input type="radio" name="difficulty" value="easy" checked />
+            Easy</label
+          >
+          <label
+            ><input type="radio" name="difficulty" value="medium" />
+            Medium</label
+          >
+          <label
+            ><input type="radio" name="difficulty" value="hard" /> Hard</label
+          >
+        </fieldset>
+
+        <button id="minesweeper-start">Start Game</button>
+      </form>
+    </div>
+
+    <audio
+      src="/2026-fall-mx/media/chime.mp3"
+      preload
+      data-name="flag"
+      class="minesweeper-media"
+    ></audio>
+    <audio
+      src="/2026-fall-mx/media/sonar-ping.mp3"
+      preload
+      data-name="empty"
+      class="minesweeper-media"
+    ></audio>
+    <audio
+      src="/2026-fall-mx/media/underwater-explosion.mp3"
+      preload
+      data-name="explosion"
+      class="minesweeper-media"
+    ></audio>
+    <audio
+      src="/2026-fall-mx/media/win.mp3"
+      preload
+      data-name="win"
+      class="minesweeper-media"
+    ></audio>
+
+    <img
+      src="/2026-fall-mx/media/mine.webp"
+      data-name="mine"
+      class="minesweeper-media hide"
+    />
+
+    <script src="./minesweeper.js"></script>
+  </body>
+</html>
