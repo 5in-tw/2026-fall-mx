@@ -2,7 +2,7 @@ let number1, number2, answer, score;
 let question = 1;
 let attempt = 1;
 const TOTAL_QUESTIONS = 10;
-const TOTAL_ATTEMPT = 3;
+const TOTAL_ATTEMPTS = 3;
 let math = "add";
 let difficulty = "easy";
 
@@ -110,16 +110,18 @@ function show(element) {
 
 function pressButton(event) {
     let button = event.target;
-    let textContent = button.textContent;
+    let buttonText = button.textContent;
 
 
 
-    if (textContent === "C") {
+    if (buttonText === "C") {
         display.guess.textContent = "";
-    } else if (textContent === "GO") {
+        enableCalcButtons();
+        hide(display.wrong);
+    } else if (buttonText === "GO") {
         answerQuestion();
     } else {
-        display.guess.textContent = display.guess.textContent + textContent;
+        display.guess.textContent = display.guess.textContent + buttonText;
     }
 }
 
@@ -148,11 +150,28 @@ function answerQuestion() {
         audio.success.play();
 
     } else {
+        attempt++;
         show(display.wrong);
-        show(display.try);
         audio.error.play();
+        
+        if (attempt > TOTAL_ATTEMPTS){
+            hide(display.try);
+            show(display.answer);
+            show(display.correct);
+            disableCalcButtons();
+            sidebar.nextButton.disabled = false;
+            question++;
+        } else {
+        show(display.try);
+        disableCalcButtons();
+        const clearButton = document.getElementById('clear');
+        clearButton.disabled = false;
+        }
     }
-    console.log(guess, answer);
+    if (attempt > TOTAL_QUESTIONS) {
+        hide(sidebar.nextForm);
+        show(sidebar.startForm);
+    }
 }
 
 function startGame() {
@@ -172,6 +191,7 @@ function nextQuestion() {
     sidebar.question.textContent = question;
     display.guess.textContent = "";
     hideAllDisplayElements();
+    sidebar.nextButton.disabled = true;
 
     let low = 0;
     let high = 10;
