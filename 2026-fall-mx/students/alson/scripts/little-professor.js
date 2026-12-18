@@ -1,14 +1,13 @@
 let number1, number2, answer, score;
-let qustion = 1;
+let question = 1;
 let attempt = 1;
-const TOTAL_QUESTION = 10;
-const TOTAL_ATTEMPTS = 3;
+const TOTAL_QUESTIONS = 10;
+const TOTAL_ATTEMPT = 3;
 let math = "add";
-let difficulty = "easy"
-
+let difficulty = "easy";
 let i;
-const audioElements = document.querySelectorAll("audio");
 
+const audioElements = document.querySelectorAll("audio");
 const audio = {
     error: null,
     success: null,
@@ -19,6 +18,7 @@ while (i < audioElements.length) {
     const audioElement = audioElements[i];
     const id = audioElement.id;
 
+
     if (id === "error") {
         audio.error = audioElement;
     } else if (id === "success") {
@@ -26,28 +26,41 @@ while (i < audioElements.length) {
     } else {
         clickSounds.push(audioElement);
     }
+
+
     i++;
 }
 
+
 const allButtons = document.querySelectorAll("button");
+
+
+
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
-const displayElements = document.querySelectorAll(".display span");
+
+const displayElements = document.querySelectorAll(".display span")
 const display = makeObjectUsingList(displayElements);
 
 
-console.log("display", display);
 
-// Find all elements of the sidebar.
-const sidebarElemnts = document.querySelectorAll(".sidebar-element");
-const sidebar = makeObjectUsingList(sidebarElemnts);
-console.log("sidebar", sidebar);
+
+console.log(".disply", display);
+
+
+//find all elements of the bar
+const sidebarElements = document.querySelectorAll(".sidebar-element");
+const sidebar = makeObjectUsingList(sidebarElements);
+
+
+console.log(".sidebar", sidebar);
 
 
 //
-// HELPER FUNCTIONS
+//HELPER FUNCTION
 //
+
 
 function makeObjectUsingList(list) {
     const container = {};
@@ -70,6 +83,7 @@ function hideAllDisplayElements() {
 
 function disableCalcButtons() {
     i = 0;
+    console.log(calcButtons);
     while (i < calcButtons.length) {
         calcButtons[i].disabled = true;
         i++;
@@ -84,8 +98,9 @@ function enableCalcButtons() {
     }
 }
 
+
 function randomInteger(low, high) {
-    return Math.floor(low + Math.random() * (high - low + 1))
+    return Math.floor(low + Math.random() * (high - low + 1));
 }
 
 function hide(element) {
@@ -93,22 +108,26 @@ function hide(element) {
 }
 
 function show(element) {
-    element.classList.remove("hide")
+    element.classList.remove("hide");
 }
+
 //
-//  EVENT LISTENRS
+//EVENT LISTENERS
 //
 
 function pressButton(event) {
     let button = event.target;
-    let textContent = button.textContent;
+    let buttonText = button.textContent;
 
-    if (textContent === "C") {
+    if (buttonText === "C") {
         display.guess.textContent = "";
-    } else if (textContent === "GO") {
-        // Check answer
+        enableCalcButtons();
+        hide(display.wrong);
+        hide(display.try);
+    } else if (buttonText === "GO") {
+        answerQuestion();
     } else {
-        display.guess.textContent = display.guess.textContent + textContent;
+        display.guess.textContent = display.guess.textContent + buttonText;
     }
 }
 
@@ -119,8 +138,49 @@ function playRandomClick() {
 }
 
 //
-// GAME MECHANICS
+//GAME MECHANICS
 //
+
+function answerQuestion() {
+    let guess = Number.parseInt(display.guess.textContent);
+    if (guess === answer) {
+        //If we are correct!
+        if (attempt === 1) {
+            score++;
+            sidebar.score.textContent = score;
+        }
+        show(display.correct);
+        question++;
+        disableCalcButtons();
+        sidebar.nextButton.disabled = false;
+
+    } else {
+        //If we guess wrong!
+        attempt++;
+        show(display.wrong);
+        show(display.try);
+        audio.error.play();
+
+        if(attempt > TOTAL_ATTEMPT) {
+            hide(display.try);
+            show(display.answer);
+            show(display.correct);
+            sidebar.nextButton.disabled = false;
+            disableCalcButtons();
+            question++;
+        }else {
+            show(display.try);
+            disableCalcButtons();
+            const clearButton = document.getElementById("clear");
+            // don't write this next line
+            clearButton.disabled = false;
+        }
+    }
+    if (question > TOTAL_ATTEMPT) {
+        hide(sidebar.nextForm);
+        show(sidebar.startForm);
+    }
+}
 
 function startGame() {
     hide(sidebar.startForm);
@@ -139,8 +199,8 @@ function nextQuestion() {
     sidebar.question.textContent = question;
     display.guess.textContent = "";
     hideAllDisplayElements();
+    sidebar.nextButton.disabled = true;
 
-    // Use the difficlty to determine random number ranges.
     let low = 0;
     let high = 10;
     if (difficulty === "medium") {
@@ -179,14 +239,18 @@ function setup() {
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
         }
-        i++;
+        if (button.id === "nextButton") {
+            button.addEventListener("click", nextQuestion);
+        }
+
+
+        i++
     }
 
     i = 0;
     while (i < calcButtons.length) {
         calcButtons[i].addEventListener("click", pressButton);
-
-        i++;
+        i++
     }
 
     hideAllDisplayElements();
@@ -195,4 +259,4 @@ function setup() {
     hide(sidebar.win);
     hide(sidebar.nextForm);
 }
-setup()
+setup();
