@@ -126,15 +126,17 @@ function show(element) {
 
 function pressButton(event) {
     let button = event.target;
-    let textContent = button.textContent;
+    let buttonText = button.textContent;
 
-    if (textContent === "C") {
+    if (buttonText === "C") {
         display.guess.textContent = "";
+        enableCalcButtons();
+        hide(display.wrong);
         // Clear 
-    } else if (textContent === "GO") {
+    } else if (buttonText === "GO") {
         answerQuestion();
     } else {
-        display.guess.textContent = textContent = display.guess.textContent + textContent;
+        display.guess.textContent = buttonText = display.guess.textContent + buttonText;
     }
 }
 
@@ -155,6 +157,7 @@ function playRandomClick() {
 function answerQuestion() {
     let guess = Number.parseInt(display.guess.textContent);
     if (guess === answer) {
+        // If we are corret!
         if (attempt === 1) {
             score++;
             sidebar.score.textContent = score;
@@ -165,9 +168,29 @@ function answerQuestion() {
         question++;
         audio.success.play();
     } else {
+        // If we guess wrong!
+        attempt++;
         show(display.wrong);
-        show(display.try);
         audio.error.play();
+
+        if (question > TOTAL_ATTEMPTS) {
+          hide(display.try);
+          show(display.answer);
+          show(display.correct);
+          sidebar.nextButton.disabled = false;
+          disableCalcButtons();
+          question++;      
+        } else {
+          show(display.try);
+          disableCalcButtons();
+          const clearButton = document.getElementById('clear');
+          clearButton.disabled = false;
+        }
+    }
+
+    if (question > TOTAL_ATTEMPTS) {
+        hide(sidebar.nextForm);
+        show(sidebar.startForm);
     }
     console.log(guess, answer)
 }
@@ -189,6 +212,7 @@ function nextQuestion() {
     sidebar.question.textContent = question;
     display.guess.textContent = "";
     hideAllDisplayElements();
+    sidebar.nextButton.disabled = true;
 
     // Use the difficulty to determine random number ranges.
     let low = 0;
