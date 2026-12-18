@@ -5,15 +5,16 @@ const TOTAL_QUESTIONS = 10;
 const TOTAL_ATTEMPTS = 3;
 let math = "add";
 let difficulty = "easy";
-
 let i;
-const audioElements = document.querySelectorAll("audio");
 
+// Find all audio elements.
+const audioElements = document.querySelectorAll("audio");
 const audio = {
     error: null,
     success: null,
 };
 const clickySounds = [];
+// Add all the audio elements to the audio object or to clickSound
 i = 0;
 while (i < audioElements.length) {
     const audioElement = audioElements[i];
@@ -29,16 +30,18 @@ while (i < audioElements.length) {
     i++;
 }
 
+// Find all button elements.
 const allButtons = document.querySelectorAll("button");
 
+// Find Little Proffessor buttons.
 const calcButtons = document.querySelectorAll(".buttons button");
 
+// Find all elements of the display.
 const displayElements = document.querySelectorAll(".display span");
 const display = makeObjectUsingList(displayElements);
-
-
 console.log("display", display);
 
+// Find all elements of the sidebar.
 const sidebarElements = document.querySelectorAll(".sidebar-element");
 const sidebar = makeObjectUsingList(sidebarElements);
 console.log("sidebar", sidebar);
@@ -47,6 +50,7 @@ console.log("sidebar", sidebar);
 // HELPER FUNTION
 //
 
+//Returns a new object with properties set to the IDs of the given elements/
 function makeObjectUsingList(list) {
     const container = {};
     i = 0;
@@ -58,6 +62,7 @@ function makeObjectUsingList(list) {
     return container;
 }
 
+// Hide all display elements.
 function hideAllDisplayElements() {
     i = 0;
     while (i < displayElements.length) {
@@ -66,6 +71,7 @@ function hideAllDisplayElements() {
     }
 }
 
+// Disable all Little Profeessor buttons.
 function disableCalcButtons() {
     i = 0;
     while (i < calcButtons.length) {
@@ -74,6 +80,7 @@ function disableCalcButtons() {
     }
 }
 
+// Enable all Little Professor buttons.
 function enableClacButtons() {
     i = 0;
     while (i < calcButtons.length) {
@@ -82,14 +89,17 @@ function enableClacButtons() {
     }
 }
 
+// Returns a whole number between the given low and high numbers.
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
 
+// Hides an element by adding the "hide" class to it.
 function hide(element) {
     element.classList.add("hide");
 }
 
+// Show an element by removing the "hide" class from it.
 function show(element) {
     element.classList.remove("hide");
 }
@@ -100,14 +110,16 @@ function show(element) {
 
 function pressButton(event) {
     let button = event.target;
-    let textContent = button.textContent;
+    let buttonText = button.textContent;
 
-    if (textContent === "C") {
+    if (buttonText === "C") {
         display.guess.textContent = "";
-    } else if (textContent === "GO") {
+        enableClacButtons();
+        hide(display.wrong);
+    } else if (buttonText === "GO") {
         answerQuestion();
     } else {
-        display.guess.textContent = display.guess.textContent + textContent;
+        display.guess.textContent = display.guess.textContent + buttonText;
     }
 }
 
@@ -124,6 +136,7 @@ function playRandomClick() {
 function answerQuestion() {
     let guess = Number.parseInt( display.guess.textContent );
     if (guess === answer) {
+        // If we are correct!
         if (attempt === 1) {
             score++;
             sidebar.score.textContent = score;
@@ -135,17 +148,38 @@ function answerQuestion() {
         audio.success.play();
 
     } else {
+        //If we guess wrong!
+        attempt++;
         show(display.wrong);
-        show(display.try);
         audio.error.play();
+
+        if (attempt > TOTAL_ATTEMPTS) {
+            hide(display.try);
+            show(display.answer);
+            show(display.correct);
+            sidebar.nextButton.disabled = false;
+            disableCalcButtons();
+            question++;
+        } else {
+            show(display.try);
+            disableCalcButtons();
+            const clearButton = document.getElementById('clear')
+            clearButton.disabled = false;
+        }
     }
-    console.log(guess, answer);
+
+    if(question > TOTAL_QUESTIONS) {
+        hide(sidebar.nextForm);
+        hide(sidebar.startForm);
+    }
 }
 
 function startGame() {
     hide(sidebar.startForm);
     show(sidebar.nextForm);
 
+
+    // Restart score and question number.
     score = 0;
     sidebar.score.textContent = score;
     question = 1;
@@ -159,6 +193,7 @@ function nextQuestion() {
     sidebar.question.textContent = question;
     display.guess.textContent = "";
     hideAllDisplayElements();
+    sidebar.nextButton.disabled = true;
 
     // Use the difficulty to determine random numer ranges.
     let low = 0;
@@ -167,12 +202,12 @@ function nextQuestion() {
         low = 10;
         high = 50;
     }
-
     if (difficulty === "hard") {
         low = 20;
         high = 100;
     }
 
+    // Generate a math question.
     if (math === "add") {
         number1 = randomInteger(low, high);
         number2 = randomInteger(low, high);
@@ -193,11 +228,15 @@ function nextQuestion() {
 }
 
 function setup() {
+    // Add event listeners to buttons.
     i = 0;
     while (i < allButtons.length) {
         let button = allButtons[i];
+
+        // Make all buttons make a clicking sound.
         button.addEventListener("click", playRandomClick);
 
+        // Add additional actions to start and next buttons.
         if (button.id === "startButton") {
             button.addEventListener("click", startGame);
         }
