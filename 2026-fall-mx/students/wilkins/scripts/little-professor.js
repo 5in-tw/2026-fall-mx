@@ -136,15 +136,15 @@ function pressButton(event) {
 
   if (buttonText === "C") {
     display.guess.textContent = "";
-    hide(display.wrong);
     enableCalcButtons();
+    hide(display.wrong);
   } else if (buttonText === "GO") {
     answerQuestion();
   } else {
     if (display.guess.textContent == "0") {
-      display.guess.textContent = number;
+      display.guess.textContent = buttonText;
     } else {
-      display.guess.textContent = display.guess.textContent + number;
+      display.guess.textContent = display.guess.textContent + buttonText;
     }
   }
 }
@@ -164,6 +164,7 @@ function answerQuestion() {
 
   let guess = Number.parseInt( display.guess.textContent );
   if (guess === answer) {
+    // If we are correct!
     if (attempt === 1) {
       score++;
       sidebar.score.textContent = score;
@@ -181,24 +182,26 @@ function answerQuestion() {
     }
 
   } else {
+    // If we guess wrong!
     attempt++;
     show(display.wrong);
-    show(display.try);
     audio.error.play();
-
     disableCalcButtons();
+
     if (attempt > TOTAL_ATTEMPTS) {
-      sidebar.nextButton.disabled = false;
-      show(display.newline);
-      show(display.answer);
-      show(display.correct);
       hide(display.try);
+      show(display.answer);
+      show(display.newline);
+      show(display.correct);
+      sidebar.nextButton.disabled = false;
       question++;
     } else {
-      let clearButton = document.getElementById("clear");
+      show(display.try);
+      const clearButton = document.getElementById("clear");
       clearButton.disabled = false;
     }
   }
+
   if (question > TOTAL_QUESTIONS) {
     // Swap forms.
     hide(sidebar.nextForm);
@@ -288,21 +291,11 @@ function nextQuestion() {
 //
 
 function setup() {
-  // Add event listeners to buttons.
+  // Add event listener to all buttons so they make a clicking sound.
   i = 0;
   while (i < allButtons.length) {
     let button = allButtons[i];
-
-    // Make all buttons make a clicking sound
     button.addEventListener("click", playRandomClick);
-
-    // Add additional actions to start and next buttons.
-    if (button.id === "startButton") {
-      button.addEventListener("click", startGame);
-    }
-    if (button.id === "nextButton") {
-      button.addEventListener("click", nextQuestion);
-    }
     i++;
   }
 
@@ -313,8 +306,10 @@ function setup() {
     i++;
   }
 
-  // Add event listener to start form
+  // Add event listener to start form and start/next buttons.
   sidebar.startForm.addEventListener("change", changeSettings);
+  sidebar.startButton.addEventListener("click", startGame);
+  sidebar.nextButton.addEventListener("click", nextQuestion);
 
   hideAllDisplayElements();
   disableCalcButtons();
